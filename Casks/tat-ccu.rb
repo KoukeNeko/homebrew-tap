@@ -1,6 +1,6 @@
 cask "tat-ccu" do
-  version "0.1.17"
-  sha256 "877bc9078178a7e7d81e1ce06d6cb2f2ec71ecfa51f3e5111f17c9156b51ff18"
+  version "0.1.18"
+  sha256 "42ba23199b9ce64708fd59c0df3a168b8fd91f330125eb9a6313a4b61423fd39"
 
   url "https://github.com/KoukeNeko/TAT-CCU/releases/download/v#{version}/TAT-CCU-#{version}-macos.zip"
   name "TAT CCU"
