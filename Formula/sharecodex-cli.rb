@@ -1,7 +1,7 @@
 class SharecodexCli < Formula
   desc "Track shared Claude Code and Codex subscription quota"
   homepage "https://github.com/KoukeNeko/ShareCodex"
-  version "0.3.65"
+  version "0.3.66"
 
   livecheck do
     url :stable
@@ -12,10 +12,10 @@ class SharecodexCli < Formula
 
   if Hardware::CPU.arm?
     url "https://github.com/KoukeNeko/ShareCodex/releases/download/v#{version}/sharecodex-linux-arm64.tar.gz"
-    sha256 "85b3bc5f0407d2e4f701996c0e8999ea489ea0fbdbc8eb5fd58af45420077491"
+    sha256 "7a567a88c2db400f75fd586712c5602fbe7050eb03f71e70ec87b4b13333368d"
   else
     url "https://github.com/KoukeNeko/ShareCodex/releases/download/v#{version}/sharecodex-linux-amd64.tar.gz"
-    sha256 "57110dc42c328602759848adb25ed112560054c635013cd6d41f64229f639da3"
+    sha256 "799ff3faf23ad3983addd32c8670353affedaba6c078e03813f52836c481f183"
   end
 
   def install
