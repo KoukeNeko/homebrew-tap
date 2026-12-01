@@ -1,6 +1,6 @@
 cask "sharecodex" do
-  version "0.3.66"
-  sha256 "60608dc5588f99da8ff5a0773eebe6663f1077e9781f283f0338e6ee3e248599"
+  version "0.3.67"
+  sha256 "fc4412a19fab446a7ef55caab0248cbfd7fd0663425c9598dc2988fbea05a579"
 
   url "https://github.com/KoukeNeko/ShareCodex/releases/download/v#{version}/ShareCodex-macos-universal.zip"
   name "ShareCodex"
