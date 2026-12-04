@@ -1,6 +1,6 @@
 cask "project-key" do
-  version "0.13.0"
-  sha256 "1a519e9950ab75ad9757aa03eb1a90ed71368af05df1a7865f6f739a54d7556a"
+  version "0.14.0"
+  sha256 "c88ecee1aff9eead5f6bd367af1a3bee19574f8cee8f787f4de75330f05a7672"
 
   url "https://github.com/KoukeNeko/Project-Key/releases/download/v#{version}/ProjectKey-#{version}-macos.zip"
   name "Project Key"
@@ -23,9 +23,19 @@ cask "project-key" do
     system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", app]
     system_command "#{app}/Contents/MacOS/ProjectKey", args: ["--register"]
     system_command "/usr/bin/open", args: ["-g", app]
+    # The settings app it carries, in ~/Applications as the pkg puts it.
+    helper = "#{app}/Contents/Helpers/Project Key 設定.app"
+    settings = "#{Dir.home}/Applications/Project Key 設定.app"
+    if File.directory?(helper)
+      FileUtils.mkdir_p File.dirname(settings)
+      FileUtils.rm_rf settings
+      FileUtils.cp_r helper, settings
+      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", settings]
+    end
   end
 
-  uninstall quit: "org.projectkey.inputmethod.ProjectKey"
+  uninstall quit:   ["org.projectkey.inputmethod.ProjectKey", "org.projectkey.Settings"],
+            delete: "~/Applications/Project Key 設定.app"
 
   caveats "Add Project Key in System Settings > Keyboard > Input Sources."
 end
