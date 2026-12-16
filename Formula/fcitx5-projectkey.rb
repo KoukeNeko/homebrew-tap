@@ -1,8 +1,8 @@
 class Fcitx5Projectkey < Formula
   desc "Zhuyin input method for Fcitx5"
   homepage "https://github.com/KoukeNeko/Project-Key"
-  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "350ed3cd649ab374f5ceed5638c2917055a09dd16984b56dd34deb3c930ffb3e"
+  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.19.1.tar.gz"
+  sha256 "9b9187a630d8f5372657478513261ec9ac5a5ea604ed0b207503a6b6c967ddca"
   license all_of: ["MIT", "CC-BY-SA-4.0", "LGPL-2.1-or-later", "Unicode-3.0", "Apache-2.0", :cannot_represent]  # the program; bigram.bin, chars.bin and sentence.bin; data.txt; emoji.txt; TSCharacters.txt; english-words.txt (SCOWL's)
 
   livecheck do
@@ -25,22 +25,22 @@ class Fcitx5Projectkey < Formula
   end
 
   resource "data.txt" do
-    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-11/data.txt"
-    sha256 "e2fb54dc46ff7b275de2607562c7b71d8c6480481dbb60d17604d7014d17b8ea"
+    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-17/data.txt"
+    sha256 "c49cb7162d5589ecbf488691fba34ad302b7ea501a7277dbe7d09c4fd11c9d63"
   end
 
   resource "bigram.bin" do
-    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-11/bigram.bin"
+    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-17/bigram.bin"
     sha256 "496cd8731d33bfb99479d5e64eb7769611a9f4bf6148612d8b7e6f101b3a148e"
   end
 
   resource "chars.bin" do
-    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-11/chars.bin"
+    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-17/chars.bin"
     sha256 "b36c6bb8163e847b32a9c1705d71b59cc050a4029911730b905a0687ee61564d"
   end
 
   resource "sentence.bin" do
-    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-11/sentence.bin"
+    url "https://github.com/KoukeNeko/Project-Key/releases/download/models-2026-12-17/sentence.bin"
     sha256 "19d99822181e4242de1ebb418f097878ea7e041787d3981633951d81e7d32664"
   end
 
@@ -75,7 +75,7 @@ class Fcitx5Projectkey < Formula
     (buildpath/"llama.cpp").install resource("llama.cpp")  # the advanced model's
     # CMakeLists.txt installs them, with their notice, from the trainer's cache.
     %w[data.txt bigram.bin chars.bin sentence.bin japanese.txt japanese-bigram.bin japanese-readings.tsv JAPANESE-NOTICE.txt].each { |file| (buildpath/"tools/bigram-trainer/.cache").install resource(file) }
-    (buildpath/"tools/bigram-trainer/.cache/models-version.txt").write "2026-12-11\n"  # as fetch-models.sh records it
+    (buildpath/"tools/bigram-trainer/.cache/models-version.txt").write "2026-12-17\n"  # as fetch-models.sh records it
     system "make", "-C", "mcbopomofo/Source/Data", "data.txt", "associated-phrases-v2.txt"
     system "cmake", "-S", "platforms/linux", "-B", "build", "-G", "Ninja",
            "-DCMAKE_C_COMPILER=/usr/bin/cc", "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
