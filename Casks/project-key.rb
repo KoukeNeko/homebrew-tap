@@ -1,6 +1,6 @@
 cask "project-key" do
-  version "0.19.2"
-  sha256 "f47c7712519e97dd216f06db637d056e3a38986a735e5d2096ef696f4f0541c9"
+  version "0.19.3"
+  sha256 "5b3959ba8cef00be3f926f7b50043c96afa24d93054d0d37b85a7c4c97850ef1"
 
   url "https://github.com/KoukeNeko/Project-Key/releases/download/v#{version}/ProjectKey-#{version}-macos.zip"
   name "Project Key"
