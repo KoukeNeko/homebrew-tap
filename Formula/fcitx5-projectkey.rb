@@ -1,8 +1,8 @@
 class Fcitx5Projectkey < Formula
   desc "Zhuyin input method for Fcitx5"
   homepage "https://github.com/KoukeNeko/Project-Key"
-  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.19.5.tar.gz"
-  sha256 "6a93dc3d560f231b63d77ccc1e07cde1f38e6d559432d302ba8e0c2539ad3f71"
+  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "ef5a2713b455ae61ee376aea78bc32b0a47d798e86c2ff06959d7659ed2afe65"
   license all_of: ["MIT", "CC-BY-SA-4.0", "LGPL-2.1-or-later", "Unicode-3.0", "Apache-2.0", :cannot_represent]  # the program; bigram.bin, chars.bin and sentence.bin; data.txt; emoji.txt; TSCharacters.txt; english-words.txt (SCOWL's)
 
   livecheck do
@@ -107,7 +107,7 @@ class Fcitx5Projectkey < Formula
   def caveats
     <<~EOS
       Built against the system's Fcitx5. On Debian or Ubuntu first install:
-        sudo apt install g++ python3 pkg-config libfcitx5core-dev libfcitx5config-dev libfcitx5utils-dev fcitx5-modules-dev libxcb1-dev libxcb-xkb-dev libcairo2-dev libpango1.0-dev libwayland-dev qt6-base-dev libadwaita-1-dev libsoup-3.0-dev libjson-glib-dev fonts-noto-cjk
+        sudo apt install g++ python3 pkg-config libfcitx5core-dev libfcitx5config-dev libfcitx5utils-dev fcitx5-modules-dev libxcb1-dev libxcb-xkb-dev libcairo2-dev libpango1.0-dev libwayland-dev qt6-base-dev libadwaita-1-dev libsoup-3.0-dev libsecret-1-dev libssl-dev libjson-glib-dev fonts-noto-cjk
       (on Plasma 5, qtbase5-dev too).
 
       Then run projectkey-link once: it links the files Fcitx5 and GNOME read into ~/.local/share.

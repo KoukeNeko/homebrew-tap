@@ -1,6 +1,6 @@
 cask "project-key" do
-  version "0.19.5"
-  sha256 "fdc6fc54ba3c45820aa9254f4ca6e712b3e5599dddcd133b5b48a53f856819f4"
+  version "0.20.0"
+  sha256 "905b292efaad2b8d3e0525a0714faee20860eef4fa14d2998f7b6efaee9c3fb5"
 
   url "https://github.com/KoukeNeko/Project-Key/releases/download/v#{version}/ProjectKey-#{version}-macos.zip"
   name "Project Key"
@@ -12,6 +12,8 @@ cask "project-key" do
     strategy :github_latest
   end
 
+  # Sparkle updates the installed copy; brew upgrade --greedy still can.
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :ventura
 
