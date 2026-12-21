@@ -1,6 +1,6 @@
 cask "project-key" do
-  version "0.21.1"
-  sha256 "80369576397319fd275c924b5dc514101796e751eeb49de53fe42663a662b2d4"
+  version "0.21.2"
+  sha256 "4823273f3b5739b966e6a97bcf0fce8a01f8837818c511b91be12b9714198d8a"
 
   url "https://github.com/KoukeNeko/Project-Key/releases/download/v#{version}/ProjectKey-#{version}-macos.zip"
   name "Project Key"
@@ -23,8 +23,6 @@ cask "project-key" do
     app = "#{Dir.home}/Library/Input Methods/ProjectKey.app"
     # Ad-hoc signed and not notarized: Gatekeeper refuses it while quarantined.
     system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", app]
-    system_command "#{app}/Contents/MacOS/ProjectKey", args: ["--register"]
-    system_command "/usr/bin/open", args: ["-g", app]
     # The settings app it carries, in ~/Applications as the pkg puts it.
     helper = "#{app}/Contents/Helpers/Project Key 設定.app"
     settings = "#{Dir.home}/Applications/Project Key 設定.app"
@@ -34,6 +32,8 @@ cask "project-key" do
       FileUtils.cp_r helper, settings
       system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", settings]
     end
+    system_command "#{app}/Contents/Helpers/ProjectKeyRegister"
+    system_command "/usr/bin/open", args: ["-g", app]
   end
 
   uninstall quit:   ["org.projectkey.inputmethod.ProjectKey", "org.projectkey.Settings"],

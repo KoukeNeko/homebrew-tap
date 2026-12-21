@@ -1,8 +1,8 @@
 class Fcitx5Projectkey < Formula
   desc "Zhuyin input method for Fcitx5"
   homepage "https://github.com/KoukeNeko/Project-Key"
-  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "35d24dc5a39a95031a52da46c731ebb39c712071d718633faf0ea0ff18c50a04"
+  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.21.2.tar.gz"
+  sha256 "4286532b373853a1372f50ba3491fc0cd0c4bfa6354dbece905d8adee293b084"
   license all_of: ["CC-BY-SA-4.0", "LGPL-2.1-or-later", "Unicode-3.0", "Apache-2.0", :cannot_represent]  # bigram.bin, chars.bin and sentence.bin; data.txt; emoji.txt; TSCharacters.txt; the program (MITNC-1.0) and english-words.txt (SCOWL's)
 
   livecheck do
