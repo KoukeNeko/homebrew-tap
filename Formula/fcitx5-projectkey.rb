@@ -1,8 +1,8 @@
 class Fcitx5Projectkey < Formula
   desc "Zhuyin input method for Fcitx5"
   homepage "https://github.com/KoukeNeko/Project-Key"
-  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.21.3.tar.gz"
-  sha256 "971941b5cfae86fd621fdde08bd208756ad75f78efb7051bb0cdf9119ca0ea35"
+  url "https://github.com/KoukeNeko/Project-Key/archive/refs/tags/v0.21.4.tar.gz"
+  sha256 "de7638aa89c1e51565142f8bc9b0c71d10326c0a1c13c55ca758740fb07e8b72"
   license all_of: ["CC-BY-SA-4.0", "LGPL-2.1-or-later", "Unicode-3.0", "Apache-2.0", :cannot_represent]  # bigram.bin, chars.bin and sentence.bin; data.txt; emoji.txt; TSCharacters.txt; the program (MITNC-1.0) and english-words.txt (SCOWL's)
 
   livecheck do
@@ -22,6 +22,11 @@ class Fcitx5Projectkey < Formula
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp/archive/refs/tags/b12283.tar.gz"
     sha256 "1e951b20323b74a502e086d292c4127051820950c1ab3876fdd065c21890bde8"
+  end
+
+  resource "contributors" do
+    url "https://github.com/KoukeNeko/Project-Key/releases/download/v0.21.4/contributors.tar.gz"
+    sha256 "dbc29b6a8fdef57fa6a92027f9ecab46d6bdd658917c36edb5f4cef4317c75f6"
   end
 
   resource "data.txt" do
@@ -73,6 +78,7 @@ class Fcitx5Projectkey < Formula
     ENV.delete "PKG_CONFIG_PATH"
     (buildpath/"mcbopomofo").install resource("mcbopomofo")
     (buildpath/"llama.cpp").install resource("llama.cpp")  # the advanced model's
+    (buildpath/"core/data/contributors").install resource("contributors")
     # CMakeLists.txt installs them, with their notice, from the trainer's cache.
     %w[data.txt bigram.bin chars.bin sentence.bin japanese.txt japanese-bigram.bin japanese-readings.tsv JAPANESE-NOTICE.txt].each { |file| (buildpath/"tools/bigram-trainer/.cache").install resource(file) }
     (buildpath/"tools/bigram-trainer/.cache/models-version.txt").write "2026-12-18\n"  # as fetch-models.sh records it
